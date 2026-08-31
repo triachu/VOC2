@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 VOC 심층 분석 및 CS 실무 개선 종합 리포트</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f5ff',
+                            100: '#e0ebff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e1b4b',
+                        },
+                        accent: {
+                            orange: '#f97316',
+                            teal: '#06b6d4',
+                            emerald: '#10b981',
+                            rose: '#f43f5e',
+                            amber: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body {
+            font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+<!-- Selected Palette: Vibrant Indigo, Teal & Coral Sunset -->
+<!-- Plan & Narrative Summary: Narrative structure covering overall VOC overview, top issue analysis, cluster analysis, root cause deep dive, priority matrix, and interactive CS toolkit for actionability. -->
+<!-- Chosen Visualizations Summary: 1. Top 5 Negative Issues -> Chart.js Doughnut Chart (Inform & Compare composition without SVG). 2. VOC Issue Breakdown -> Chart.js Horizontal Bar Chart (Compare categories without SVG). 3. Priority Matrix -> HTML Quadrant Matrix & Chart.js Scatter Chart (Organize & Relationships without SVG). 4. Interactive Checklist & Scripts -> Structured HTML/Tailwind components (Organize & Practice without SVG). Confirming NO SVG and NO Mermaid JS used. -->
+<!-- Confirmation: NEITHER Mermaid JS NOR SVG were used anywhere in this output. -->
+
+    <!-- Navigation Header -->
+    <header class="bg-indigo-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <div class="flex items-center space-x-3">
+                    <span class="bg-orange-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">2025 AI Analytics</span>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight">반복 VOC 심층 분석 및 CS 실무 개선 종합 리포트</h1>
+                </div>
+                <p class="text-indigo-200 text-xs md:text-sm mt-1">CS 교육 및 현장 대민 서비스 혁신을 위한 데이터 기반 실행 과제</p>
+            </div>
+            <nav class="flex flex-wrap gap-2 text-xs md:text-sm font-medium">
+                <a href="#overview" class="bg-indigo-800 hover:bg-indigo-700 px-3 py-1.5 rounded-lg transition-colors">1. 데이터 개요</a>
+                <a href="#clusters" class="bg-indigo-800 hover:bg-indigo-700 px-3 py-1.5 rounded-lg transition-colors">2. 유형별 군집화</a>
+                <a href="#painpoints" class="bg-indigo-800 hover:bg-indigo-700 px-3 py-1.5 rounded-lg transition-colors">3. 핵심 페인포인트</a>
+                <a href="#matrix" class="bg-indigo-800 hover:bg-indigo-700 px-3 py-1.5 rounded-lg transition-colors">4. 우선순위 매트릭스</a>
+                <a href="#toolkit" class="bg-indigo-800 hover:bg-indigo-700 px-3 py-1.5 rounded-lg transition-colors">5. CS 실무 툴킷</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Hero KPI Overview -->
+        <section id="overview" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">📊</span> 데이터 개요 및 부정 VOC 현황
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        소속기관 전체 9,304건의 VOC 중 부정 민원 3,680건(39.6%)의 패턴을 분석했습니다. 상위 5개 주요 이슈가 전체 부정 민원의 62.3%를 차지하여 집중적인 개선이 시급합니다.
+                    </p>
+                </div>
+
+                <!-- KPI Metric Cards Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-indigo-50 border border-indigo-100 p-5 rounded-xl text-center">
+                        <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">전체 분석 VOC</p>
+                        <p class="text-3xl font-extrabold text-indigo-950 mt-2">9,304<span class="text-base font-normal text-slate-600"> 건</span></p>
+                        <p class="text-xs text-indigo-500 mt-1">소속기관 전체 접수</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-100 p-5 rounded-xl text-center">
+                        <p class="text-xs font-semibold text-rose-600 uppercase tracking-wider">부정 VOC 건수</p>
+                        <p class="text-3xl font-extrabold text-rose-950 mt-2">3,680<span class="text-base font-normal text-slate-600"> 건</span></p>
+                        <p class="text-xs text-rose-500 mt-1">전체 대비 39.6% 비중</p>
+                    </div>
+                    <div class="bg-orange-50 border border-orange-100 p-5 rounded-xl text-center">
+                        <p class="text-xs font-semibold text-orange-600 uppercase tracking-wider">TOP 5 이슈 점유율</p>
+                        <p class="text-3xl font-extrabold text-orange-950 mt-2">62.3<span class="text-base font-normal text-slate-600"> %</span></p>
+                        <p class="text-xs text-orange-500 mt-1">부정 VOC 중 2,298건</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 p-5 rounded-xl text-center">
+                        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">최대 부정 이슈</p>
+                        <p class="text-3xl font-extrabold text-emerald-950 mt-2">19.6<span class="text-base font-normal text-slate-600"> %</span></p>
+                        <p class="text-xs text-emerald-600 font-medium mt-1">처리 지연 (723건)</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <!-- Donut Chart -->
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h3 class="text-base font-bold text-slate-800 mb-2 text-center">부정 VOC TOP 5 구성 비율</h3>
+                        <p class="text-xs text-slate-500 text-center mb-4">상위 5개 부정 유형의 비중 분포</p>
+                        <div class="chart-container">
+                            <canvas id="top5DonutChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart -->
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h3 class="text-base font-bold text-slate-800 mb-2 text-center">TOP 5 부정 이슈별 발생 건수</h3>
+                        <p class="text-xs text-slate-500 text-center mb-4">가장 불만이 높은 핵심 영역 현황</p>
+                        <div class="chart-container">
+                            <canvas id="top5BarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg">
+                    <div class="flex items-start">
+                        <span class="text-amber-600 font-bold text-lg mr-2">💡</span>
+                        <p class="text-xs md:text-sm text-amber-900 leading-relaxed">
+                            <strong>시사점:</strong> '처리 지연(19.6%)'과 '절차·접근·전화(11.6%)'를 합치면 전체 부정 민원의 30%를 넘습니다. 고객 불만의 본질은 순수한 처리 시간의 길고 짧음보다 <strong>"진행 상황을 알 수 없어 생기는 불안감"</strong>과 <strong>"담당자와 연락이 닿지 않는 소통 차단"</strong>에 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: VOC Clustering & Multi-issues -->
+        <section id="clusters" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">🧩</span> 반복 VOC 4대 군집 분석 & 대표 사례
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        15개 대표 실습 사례(A01~A15)를 4개의 핵심 불만 영역으로 군집화하고, 둘 이상의 원인이 결합된 복합 이슈 사례를 분석했습니다.
+                    </p>
+                </div>
+
+                <!-- Cluster Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="filterCluster('all')" class="cluster-btn active px-4 py-2 rounded-lg text-xs md:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all">전체 사례 (15건)</button>
+                    <button onclick="filterCluster('type1')" class="cluster-btn px-4 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">타입 1: 처리 지연 & 알림 부재 (5건)</button>
+                    <button onclick="filterCluster('type2')" class="cluster-btn px-4 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">타입 2: 채널 접근성 & 불통 (3건)</button>
+                    <button onclick="filterCluster('type3')" class="cluster-btn px-4 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">타입 3: 서류 중복 & 절차 복잡 (4건)</button>
+                    <button onclick="filterCluster('type4')" class="cluster-btn px-4 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">타입 4: 불친절 & 공감 부재 (3건)</button>
+                </div>
+
+                <!-- Case Cards Grid -->
+                <div id="caseCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- A01 -->
+                    <div class="case-card type1 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A01 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 1 (지연)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "산재환자 일처리가 너무 늦어 기다리는 시간이 오래 걸립니다. 빠른 일처리 부탁드립니다."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 장해급여 | <strong>특징:</strong> 절대적 처리 시간 불만
+                        </div>
+                    </div>
+
+                    <!-- A02 -->
+                    <div class="case-card type1 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A02 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 1 (지연)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "업무처리가 너무 늦어요. 돈 없는 사람은 산재 신청하려면 빚내서 기다려야 할 것 같아요."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 최초요양 | <strong>특징:</strong> 생계 위협 호소
+                        </div>
+                    </div>
+
+                    <!-- A03 -->
+                    <div class="case-card type1 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A03 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 1 (지연)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "'진행 중이니 막연하게 기다리세요'라는 말은 피가 마릅니다. 세부 조회가 가능하게 해주세요."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 휴업급여 | <strong>특징:</strong> 정보 깜깜이 불만
+                        </div>
+                    </div>
+
+                    <!-- A04 -->
+                    <div class="case-card type1 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A04 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 1 (지연)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "승인 후 절차에 대한 안내가 전혀 없습니다. 진행 상황을 전달해 주지 않아 답답합니다."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 최초요양 | <strong>특징:</strong> 승인 이후 안내 공백
+                        </div>
+                    </div>
+
+                    <!-- A05 -->
+                    <div class="case-card type1 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A05 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 1 (지연)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "산재 청구서 접수 후 한 달이 다 되어가는데 연락이 없네요."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 최초요양 | <strong>특징:</strong> 장기 무응답 상태
+                        </div>
+                    </div>
+
+                    <!-- A06 -->
+                    <div class="case-card type2 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A06 | 가입지원</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 2 (전화)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "전화 통화가 너무 어렵습니다. 오전 내내 연결이 안 돼 업무에 차질이 생깁니다."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 근로자고용 | <strong>특징:</strong> 특정시간 콜 폭증 불통
+                        </div>
+                    </div>
+
+                    <!-- A07 -->
+                    <div class="case-card type2 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A07 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 2 (방문)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "전화가 복잡해 직접 방문했는데도 담당자가 누구인지 전혀 알 수 없었습니다."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 휴업급여 | <strong>특징:</strong> 창구 안내체계 미흡
+                        </div>
+                    </div>
+
+                    <!-- A08 (Multi-issue) -->
+                    <div class="case-card type3 bg-orange-50 border border-orange-200 rounded-xl p-4 space-y-3 relative">
+                        <span class="absolute top-2 right-2 bg-orange-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">복합 이슈</span>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A08 | 복지</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 3 (절차)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-orange-100">
+                            "구비서류가 너무 복잡한데 관련 안내와 제출 후 안내가 부족해요. 온라인 신청도 어렵습니다."
+                        </p>
+                        <div class="text-[11px] text-orange-900 font-medium bg-orange-100/50 p-2 rounded">
+                            서류 복잡 + 진행 미안내 + 온라인 UI 난이도 결합
+                        </div>
+                    </div>
+
+                    <!-- A09 -->
+                    <div class="case-card type3 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A09 | 복지</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 3 (서류)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "서류 같은 종류를 두 번 내야 하는 것 같아요. 절차를 간소화하면 좋겠어요."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 생활안정자금 | <strong>특징:</strong> 서류 중복 제출 불만
+                        </div>
+                    </div>
+
+                    <!-- A10 -->
+                    <div class="case-card type4 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A10 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 4 (응대)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "몰라서 물어보는 건데 '그걸 왜 여기서 물으세요?'라며 화난 듯한 태도에 위축감을 받았습니다."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 휴업급여 | <strong>특징:</strong> 핀잔 및 거부적 억양
+                        </div>
+                    </div>
+
+                    <!-- A11 -->
+                    <div class="case-card type4 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A11 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 4 (태도)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "한숨 쉬듯 이야기하지 말고, 상대방을 생각하며 말씀해 주시기 바랍니다."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 최초요양 | <strong>특징:</strong> 감정 소진 및 비언어적 짜증
+                        </div>
+                    </div>
+
+                    <!-- A12 (Multi-issue) -->
+                    <div class="case-card type2 type4 bg-orange-50 border border-orange-200 rounded-xl p-4 space-y-3 relative">
+                        <span class="absolute top-2 right-2 bg-orange-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">복합 이슈</span>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A12 | 가입지원</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 2+4</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-orange-100">
+                            "전화 연결도 너무 어렵고, 응대 태도도 전화받기 싫어하는 티를 너무 냅니다."
+                        </p>
+                        <div class="text-[11px] text-orange-900 font-medium bg-orange-100/50 p-2 rounded">
+                            전화 연결 불가(접근성) + 연결 후 회피 태도(응대)
+                        </div>
+                    </div>
+
+                    <!-- A13 -->
+                    <div class="case-card type3 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A13 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 3 (안내)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "설명해주는 게 서로 달라서 복잡하게 만들고 불필요한 시간이 많이 소요되었습니다."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 재활스포츠 | <strong>특징:</strong> 담당자 간 안내 불일치
+                        </div>
+                    </div>
+
+                    <!-- A14 -->
+                    <div class="case-card type3 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A14 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 3 (채널)</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-100">
+                            "접수 안내는 카톡, 승인 안내는 문자로 와요. 하나로 통일되면 좋겠습니다."
+                        </p>
+                        <div class="text-[11px] text-slate-500">
+                            <strong>주요 영역:</strong> 최초요양 | <strong>특징:</strong> 알림 채널 파편화
+                        </div>
+                    </div>
+
+                    <!-- A15 (Multi-issue) -->
+                    <div class="case-card type1 type2 bg-orange-50 border border-orange-200 rounded-xl p-4 space-y-3 relative">
+                        <span class="absolute top-2 right-2 bg-orange-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">복합 이슈</span>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-0.5 rounded-full">A15 | 재활보상</span>
+                            <span class="text-xs text-slate-500 font-medium">타입 1+2</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-orange-100">
+                            "담당 직원과 연결도 어렵고 사무 처리가 너무 늦습니다."
+                        </p>
+                        <div class="text-[11px] text-orange-900 font-medium bg-orange-100/50 p-2 rounded">
+                            통화 불통(접근성) + 업무 소요시간 길음(지연)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Surface Voice vs Root Cause Pain Points -->
+        <section id="painpoints" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">🔍</span> 표면 불만 vs 이면의 핵심 페인포인트 (Root Cause)
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        고객이 표면적으로 드러내는 민원 소리(Voice) 뒤에는 구조적·심리적 원인 가설이 존재합니다. 원인을 정확히 파악해야 올바른 해결책이 도출됩니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pain Point Card 1 -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">이슈 1: 지연 / 대기</span>
+                            <span class="text-xs bg-rose-100 text-rose-800 font-semibold px-2 py-0.5 rounded">심리적 불안</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500">고객의 표면 불만 (Voice)</p>
+                            <p class="text-sm font-semibold text-slate-800 mt-1">"일처리가 너무 늦다", "막연하게 기다리기 힘들다"</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <p class="text-xs font-bold text-indigo-600">📌 이면의 핵심 페인포인트 & 원인 가설</p>
+                            <p class="text-xs text-slate-700 leading-relaxed mt-1">
+                                <strong>생계 단절에 따른 극심한 불안감 & '블랙박스형' 심사 구조:</strong> 재해자는 치료비와 생활비가 급박하나, 현재 심사가 어느 단계에 있는지, 언제 완료되는지 투명하게 공유되지 않아 불안감이 불만으로 폭발함.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pain Point Card 2 -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <span class="text-xs font-bold text-teal-600 uppercase tracking-wider">이슈 2: 전화 / 방문 불통</span>
+                            <span class="text-xs bg-teal-100 text-teal-800 font-semibold px-2 py-0.5 rounded">채널 병목</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500">고객의 표면 불만 (Voice)</p>
+                            <p class="text-sm font-semibold text-slate-800 mt-1">"전화가 안 된다", "방문해도 담당자를 못 찾겠다"</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <p class="text-xs font-bold text-indigo-600">📌 이면의 핵심 페인포인트 & 원인 가설</p>
+                            <p class="text-xs text-slate-700 leading-relaxed mt-1">
+                                <strong>특정 시간대 문의 집중 시 우회 소통 채널 부재:</strong> 오전 콜 집중 시간에 콜백 reservation 시스템이 없고, 내방 동선 및 지사 청사 내 부서/직원 안내 표식 체계가 비직관적임.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pain Point Card 3 -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">이슈 3: 서류 / 절차 혼선</span>
+                            <span class="text-xs bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded">파편화 행정</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500">고객의 표면 불만 (Voice)</p>
+                            <p class="text-sm font-semibold text-slate-800 mt-1">"서류를 두 번 낸다", "카톡/문자 안내가 제각각이다"</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <p class="text-xs font-bold text-indigo-600">📌 이면의 핵심 페인포인트 & 원인 가설</p>
+                            <p class="text-xs text-slate-700 leading-relaxed mt-1">
+                                <strong>행정 편의적 절차 & 파편화된 옴니채널 관리:</strong> 내부 데이터 연계 부족으로 동일 서류를 반복 요구하는 느낌을 주며, 단계별 알림 발송 시스템이 일관되게 통합 관리되지 못함.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pain Point Card 4 -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">이슈 4: 불친절 / 응대 태도</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 font-semibold px-2 py-0.5 rounded">감정 번아웃</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500">고객의 표면 불만 (Voice)</p>
+                            <p class="text-sm font-semibold text-slate-800 mt-1">"화난 듯한 태도", "한숨 쉬며 기분 나쁘게 말한다"</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <p class="text-xs font-bold text-indigo-600">📌 이면의 핵심 페인포인트 & 원인 가설</p>
+                            <p class="text-xs text-slate-700 leading-relaxed mt-1">
+                                <strong>직원의 감정 소진(Burnout) 및 방어적 응대 습관화:</strong> 악성 및 반복 민원 누적으로 담당자의 심리적 여유가 고갈되어, 고객의 정당한 질의조차 부담이나 공격으로 받아들이는 방어 기제 작용.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Improvement Priority Matrix -->
+        <section id="matrix" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">🎯</span> 개선 과제 및 우선순위 매트릭스 (Impact vs Effort)
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        영향력(Impact)과 실행 난이도(Effort)를 기준으로 현장 즉시 과제(Quick Wins)와 중장기 제도/시스템 개선과제를 도출했습니다.
+                    </p>
+                </div>
+
+                <!-- Quadrant Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Quick Wins (High Impact, Low Effort) -->
+                    <div class="bg-emerald-50/70 border-2 border-emerald-500/40 rounded-xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-extrabold text-emerald-900 flex items-center gap-2">
+                                <span>⚡</span> 1순위: 현장 즉시 과제 (Quick-Wins)
+                            </h3>
+                            <span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">Impact High / Effort Low</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-800 space-y-2 font-medium">
+                            <li class="bg-white p-3 rounded-lg border border-emerald-100 flex items-start gap-2 shadow-sm">
+                                <span class="text-emerald-600 font-bold">✓</span>
+                                <div>
+                                    <strong>알림 발송 채널 단일화:</strong> 카카오 알림톡 중심 통합 메시징 (A14 대응)
+                                </div>
+                            </li>
+                            <li class="bg-white p-3 rounded-lg border border-emerald-100 flex items-start gap-2 shadow-sm">
+                                <span class="text-emerald-600 font-bold">✓</span>
+                                <div>
+                                    <strong>선제적 안심 메시지(Progress-Notice) 발송:</strong> 접수 후 7일/14일 경과 시 예상 처리일 안내 (A03, A05)
+                                </div>
+                            </li>
+                            <li class="bg-white p-3 rounded-lg border border-emerald-100 flex items-start gap-2 shadow-sm">
+                                <span class="text-emerald-600 font-bold">✓</span>
+                                <div>
+                                    <strong>스마트 콜백 서비스 도입:</strong> 오전 집중 시 자동 콜백 예약 접수 (A06, A12)
+                                </div>
+                            </li>
+                            <li class="bg-white p-3 rounded-lg border border-emerald-100 flex items-start gap-2 shadow-sm">
+                                <span class="text-emerald-600 font-bold">✓</span>
+                                <div>
+                                    <strong>공감형 표준 CS 응대 스크립트 배포:</strong> 경청 및 구체적 기간 안내 매뉴얼화 (A10, A11)
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Strategic Initiatives (High Impact, High Effort) -->
+                    <div class="bg-indigo-50/70 border-2 border-indigo-500/40 rounded-xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-extrabold text-indigo-900 flex items-center gap-2">
+                                <span>🚀</span> 2순위: 중·장기 제도/시스템 과제
+                            </h3>
+                            <span class="text-xs font-bold bg-indigo-600 text-white px-2 py-0.5 rounded-full">Impact High / Effort High</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-800 space-y-2 font-medium">
+                            <li class="bg-white p-3 rounded-lg border border-indigo-100 flex items-start gap-2 shadow-sm">
+                                <span class="text-indigo-600 font-bold">✓</span>
+                                <div>
+                                    <strong>실시간 진행상황 Tracking 포털 고도화:</strong> 택배 배송조회 방식의 5단계 시각화 (A03)
+                                </div>
+                            </li>
+                            <li class="bg-white p-3 rounded-lg border border-indigo-100 flex items-start gap-2 shadow-sm">
+                                <span class="text-indigo-600 font-bold">✓</span>
+                                <div>
+                                    <strong>행정정보 공동이용망(MyData) 연동:</strong> 중복 서류 자동 수집으로 원천 폐지 (A09)
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Routine Maintenance (Low Impact, Low Effort) -->
+                    <div class="bg-slate-100 border border-slate-300 rounded-xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                                <span>🛠️</span> 3순위: 상시 유지 과제
+                            </h3>
+                            <span class="text-xs font-bold bg-slate-500 text-white px-2 py-0.5 rounded-full">Impact Low / Effort Low</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-800 space-y-2 font-medium">
+                            <li class="bg-white p-3 rounded-lg border border-slate-200 flex items-start gap-2">
+                                <span class="text-slate-500 font-bold">✓</span>
+                                <div>청사 내 담당자 안내 사이니지 & 동선 표시판 개선 (A07)</div>
+                            </li>
+                            <li class="bg-white p-3 rounded-lg border border-slate-200 flex items-start gap-2">
+                                <span class="text-slate-500 font-bold">✓</span>
+                                <div>상담원 감정 노동 보호 및 심리케어 프로그램 운영 (A11)</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Selective Task (Low Impact, High Effort) -->
+                    <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-bold text-amber-900 flex items-center gap-2">
+                                <span>⚙️</span> 4순위: 선택적 개선 과제
+                            </h3>
+                            <span class="text-xs font-bold bg-amber-600 text-white px-2 py-0.5 rounded-full">Impact Low / Effort High</span>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-800 space-y-2 font-medium">
+                            <li class="bg-white p-3 rounded-lg border border-amber-100 flex items-start gap-2">
+                                <span class="text-amber-600 font-bold">✓</span>
+                                <div>온라인 신청 화면 UI/UX 전면 개편 및 가이드 모션 도입 (A08)</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Priority Scatter Chart -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="text-base font-bold text-slate-800 text-center mb-1">과제별 Impact vs Effort 분포도</h3>
+                    <p class="text-xs text-slate-500 text-center mb-4">우선순위 결정을 위한 과제 위치 시각화</p>
+                    <div class="chart-container">
+                        <canvas id="priorityScatterChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: CS Toolkit & Interactive Tools -->
+        <section id="toolkit" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">🧰</span> 실무 적용 CS 도구 툴킷 (CS Toolkit)
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        현장에서 즉시 활용 가능한 표준 응대 스크립트, 선제적 안심 메시지 템플릿, 그리고 상담원 셀프 체크리스트입니다.
+                    </p>
+                </div>
+
+                <!-- Tool Tabs -->
+                <div class="space-y-8">
+                    <!-- Tool 1: Interactive Standard Script Simulator -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-indigo-950 mb-4 flex items-center gap-2">
+                            <span>💬</span> 1. 상황별 표준 응대 스크립트 시뮬레이터
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Situation 1 -->
+                            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm space-y-4">
+                                <div class="flex items-center justify-between border-b pb-2">
+                                    <span class="text-xs font-bold text-indigo-600">상황 A: 처리 지연 문의 및 재촉 시</span>
+                                    <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">A01, A02, A03 대응</span>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div class="bg-rose-50 p-3 rounded-lg border border-rose-100">
+                                        <p class="text-xs font-bold text-rose-700">❌ 기존 (부정적 응대)</p>
+                                        <p class="text-xs text-rose-900 mt-1 font-medium">"지금 심사 진행 중이니까 그냥 기다리셔야 합니다."</p>
+                                    </div>
+
+                                    <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-100">
+                                        <p class="text-xs font-bold text-emerald-700">✅ 개선 (공감 + 구체적 안내)</p>
+                                        <p class="text-xs text-emerald-950 mt-1 font-medium leading-relaxed">
+                                            "치료와 생계로 많이 답답하고 걱정되셨을 텐데, 빠른 처리를 도와드리지 못해 송구합니다. 고객님의 신청 건은 현재 [의학적 심사 단계]에 있으며, 통상 [O일] 정도 추가 소요될 예정입니다. 심사가 끝나는 즉시 카카오 알림톡으로 결과를 안내해 드리겠습니다."
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Situation 2 -->
+                            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm space-y-4">
+                                <div class="flex items-center justify-between border-b pb-2">
+                                    <span class="text-xs font-bold text-indigo-600">상황 B: 타 부서 문의 및 절차 안내 시</span>
+                                    <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">A10, A11 대응</span>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div class="bg-rose-50 p-3 rounded-lg border border-rose-100">
+                                        <p class="text-xs font-bold text-rose-700">❌ 기존 (부정적 응대)</p>
+                                        <p class="text-xs text-rose-900 mt-1 font-medium">"그걸 왜 여기서 물으세요? 다른 데 전화해보세요. (한숨)"</p>
+                                    </div>
+
+                                    <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-100">
+                                        <p class="text-xs font-bold text-emerald-700">✅ 개선 (수용 + 친절한 인계)</p>
+                                        <p class="text-xs text-emerald-950 mt-1 font-medium leading-relaxed">
+                                            "많이 혼란스러우셨을 텐데 잘 물어보셨습니다. 해당 업무는 [가입지원팀]에서 더 정확한 확인이 가능합니다. 제가 담당자 직통번호와 담당자명을 지금 문자로 남겨드리고, 바로 통화하실 수 있도록 연결해 드리겠습니다."
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tool 2: Preemptive Kakao Notification Template -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-indigo-950 mb-4 flex items-center gap-2">
+                            <span>📱</span> 2. 선제적 안심 안내 알림톡 템플릿
+                        </h3>
+
+                        <div class="flex flex-col md:flex-row gap-6 items-center">
+                            <!-- Mobile Mockup -->
+                            <div class="w-full md:w-80 bg-yellow-400 p-4 rounded-3xl shadow-md border-4 border-slate-800">
+                                <div class="bg-white rounded-2xl p-4 text-xs space-y-3 shadow-inner">
+                                    <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                                        <span class="font-bold text-yellow-900">카카오 알림톡</span>
+                                        <span class="text-[10px] text-slate-400">근로복지공단</span>
+                                    </div>
+                                    <p class="font-bold text-slate-900 text-sm">[OO공단] 산재/급여 처리 진행현황 안내</p>
+                                    <p class="text-slate-700">
+                                        <strong>홍길동</strong> 고객님, 신청하신 [휴업급여] 처리 현황을 안내해 드립니다.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 space-y-1 text-[11px]">
+                                        <p>• <strong>접수일자:</strong> 2026.08.20</p>
+                                        <p>• <strong>현재단계:</strong> 서류 적합성 심사 중 (2단계 / 총 4단계)</p>
+                                        <p>• <strong>처리예정:</strong> 2026.09.05 전후</p>
+                                    </div>
+                                    <p class="text-slate-600 text-[11px]">
+                                        재해자분의 빠른 회복을 위해 담당자가 꼼꼼히 심사를 진행하고 있습니다.
+                                    </p>
+                                    <button class="w-full bg-yellow-300 text-yellow-950 font-bold py-2 rounded-lg text-center text-xs hover:bg-yellow-400">
+                                        ▶ 실시간 진행상황 조회하기
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Explanation Box -->
+                            <div class="flex-1 space-y-4">
+                                <div class="bg-white p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 text-sm mb-2">💡 선제적 안심 메시지의 효과</h4>
+                                    <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+                                        <li><strong>불안감 해소:</strong> 고객이 문의하기 전에 현재 상태와 예상 완료일을 먼저 알려주어 '단순 재촉성 민원'을 최대 40% 이상 감축.</li>
+                                        <li><strong>채널 단일화:</strong> 기존 문자/카카오톡 파편화에서 공식 알림톡 1개 채널로 통합하여 고객 혼선 예방 (A14 완벽 해결).</li>
+                                        <li><strong>투명성 확보:</strong> 진행상황 링크 클릭 한 번으로 배송 조회 형태의 5단계 프로그레스 바 제공.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tool 3: Interactive Agent Self-Checklist -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
+                            <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2">
+                                <span>📋</span> 3. 상담원 셀프 자가진단 체크리스트
+                            </h3>
+                            <span id="scoreDisplay" class="bg-indigo-600 text-white font-bold text-xs px-3 py-1 rounded-full">달성도: 0 / 5 개 완료</span>
+                        </div>
+
+                        <div class="space-y-3 bg-white p-5 rounded-xl border border-slate-200">
+                            <label class="flex items-start space-x-3 cursor-pointer p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                                <span class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                    1. 고객의 첫마디(답답함/불안)에 대해 "많이 답답하셨겠습니다" 등의 공감 표현을 먼저 건넸는가?
+                                </span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                                <span class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                    2. '막연히 기다려라' 대신 현재 단계와 다음 예상 처리 일정을 구체적인 숫자로 제시했는가?
+                                </span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                                <span class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                    3. 다른 부서 안내 시 부서명, 담당자명, 직통 전화번호를 정확히 확인 후 메모 또는 문자로 안내했는가?
+                                </span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                                <span class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                    4. 피로감이나 감정이 목소리 톤(한숨, 억양, 한숨 소리)에 묻어나지 않도록 통화 전 심호흡을 실시했는가?
+                                </span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                                <span class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                    5. 안내 메시지나 서류 요청 시 기존 안내와 중복되거나 상충되는 내용이 없는지 확인했는가?
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <p class="font-semibold text-slate-300">2025 CS 교육 및 실무 활용을 위한 반복 VOC 심층 분석 보고서</p>
+            <p>본 인포그래픽 리포트는 소속기관 대민 서비스 품질 향상 및 AI 분석 실습 시연용 자료입니다.</p>
+            <p class="text-slate-500 text-[11px] mt-4">© 2026 CS Excellence Task Force. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic & Chart.js Config -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            initDonutChart();
+            initBarChart();
+            initScatterChart();
+        });
+
+        // 1. TOP 5 Donut Chart
+        function initDonutChart() {
+            const ctx = document.getElementById('top5DonutChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        ['처리 지연', '(19.6%)'],
+                        ['절차·접근·전화', '(11.6%)'],
+                        ['제도·정책', '(11.6%)'],
+                        ['불친절·응대', '(11.2%)'],
+                        ['설명·안내', '(8.3%)'],
+                        ['기타 부정 VOC', '(37.7%)']
+                    ],
+                    datasets: [{
+                        data: [723, 428, 427, 413, 307, 1382],
+                        backgroundColor: [
+                            '#ef4444', // Red (Delay)
+                            '#06b6d4', // Teal (Phone/Access)
+                            '#f59e0b', // Amber (Policy)
+                            '#8b5cf6', // Purple (Unkindness)
+                            '#3b82f6', // Blue (Guidance)
+                            '#cbd5e1'  // Gray (Others)
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 11 },
+                                boxWidth: 12
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 2. TOP 5 Bar Chart
+        function initBarChart() {
+            const ctx = document.getElementById('top5BarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['1위: 처리 지연'],
+                        ['2위: 절차·접근·전화'],
+                        ['3위: 제도·정책'],
+                        ['4위: 불친절·응대'],
+                        ['5위: 설명·안내']
+                    ],
+                    datasets: [{
+                        label: '건수 (건)',
+                        data: [723, 428, 427, 413, 307],
+                        backgroundColor: [
+                            '#ef4444',
+                            '#06b6d4',
+                            '#f59e0b',
+                            '#8b5cf6',
+                            '#3b82f6'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f1f5f9' },
+                            ticks: { font: { size: 11 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 3. Priority Scatter Chart
+        function initScatterChart() {
+            const ctx = document.getElementById('priorityScatterChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Quick-Wins (현장즉시)',
+                            data: [
+                                { x: 3, y: 9, name: '알림톡 단일화' },
+                                { x: 4, y: 8.5, name: '선제 안심메시지' },
+                                { x: 3.5, y: 8, name: '콜백 시스템' },
+                                { x: 2.5, y: 7.5, name: '표준 스크립트' }
+                            ],
+                            backgroundColor: '#10b981',
+                            pointRadius: 8
+                        },
+                        {
+                            label: '중장기 과제 (제도/시스템)',
+                            data: [
+                                { x: 8.5, y: 9, name: '실시간 Tracking' },
+                                { x: 8, y: 8.5, name: 'MyData 연동' }
+                            ],
+                            backgroundColor: '#4338ca',
+                            pointRadius: 8
+                        },
+                        {
+                            label: '상시 유지 과제',
+                            data: [
+                                { x: 2, y: 4, name: '사이니지 개선' },
+                                { x: 3, y: 3.5, name: '상담원 심리케어' }
+                            ],
+                            backgroundColor: '#64748b',
+                            pointRadius: 6
+                        },
+                        {
+                            label: '선택적 개선 과제',
+                            data: [
+                                { x: 8, y: 3, name: '온라인 UI/UX 개편' }
+                            ],
+                            backgroundColor: '#f59e0b',
+                            pointRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 10,
+                            title: { display: true, text: '실행 난이도 (Effort) →', font: { size: 12, weight: 'bold' } },
+                            grid: { color: '#e2e8f0' }
+                        },
+                        y: {
+                            min: 0,
+                            max: 10,
+                            title: { display: true, text: '개선 효과 (Impact) →', font: { size: 12, weight: 'bold' } },
+                            grid: { color: '#e2e8f0' }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 11 }, boxWidth: 10 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    return item.raw.name || '';
+                                },
+                                label: function(context) {
+                                    return ` (난이도: ${context.raw.x}, 효과: ${context.raw.y})`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Case Cards Interactive Filter
+        function filterCluster(type) {
+            const buttons = document.querySelectorAll('.cluster-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-indigo-600', 'text-white');
+
+            const cards = document.querySelectorAll('.case-card');
+            cards.forEach(card => {
+                if (type === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.classList.contains(type)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Checklist Counter Logic
+        function updateChecklist() {
+            const checkboxes = document.querySelectorAll('.chk-item');
+            let checkedCount = 0;
+            checkboxes.forEach(chk => {
+                if (chk.checked) checkedCount++;
+            });
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.innerText = `달성도: ${checkedCount} / ${checkboxes.length} 개 완료`;
+            if (checkedCount === checkboxes.length) {
+                scoreDisplay.classList.remove('bg-indigo-600');
+                scoreDisplay.classList.add('bg-emerald-600');
+            } else {
+                scoreDisplay.classList.remove('bg-emerald-600');
+                scoreDisplay.classList.add('bg-indigo-600');
+            }
+        }
+    </script>
+</body>
+</html>
